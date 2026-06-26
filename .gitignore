@@ -1,0 +1,8 @@
+.env
+.voice_assistant/
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.spec

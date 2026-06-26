@@ -1,0 +1,528 @@
+:root {
+  --bg: #02070f;
+  --panel: rgba(4, 12, 18, 0.9);
+  --cyan: #20f7ff;
+  --red: #ff4353;
+  --text: #e7fbff;
+  --muted: #7aa4b0;
+  --line: rgba(32, 247, 255, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(32, 247, 255, 0.22), transparent 24%),
+    radial-gradient(circle at 50% 80%, rgba(255, 67, 83, 0.16), transparent 26%),
+    linear-gradient(180deg, #030814 0%, #02070f 100%);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(32, 247, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(32, 247, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 48%, black, transparent 74%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.main {
+  min-height: 100vh;
+  width: min(1180px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 26px 0 18px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 14px;
+}
+
+.jarvis-console {
+  min-height: 0;
+  border: 1px solid rgba(32, 247, 255, 0.2);
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(255, 67, 83, 0.08), transparent 24%, transparent 76%, rgba(32, 247, 255, 0.09)),
+    var(--panel);
+  box-shadow:
+    0 0 34px rgba(32, 247, 255, 0.11),
+    inset 0 0 44px rgba(255, 67, 83, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+.jarvis-console::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 67, 83, 0.08) 0 2px, transparent 2px 8px);
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.jarvis-topbar {
+  height: 54px;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: 70px 1fr 180px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.jarvis-topbar h1 {
+  margin: 0;
+  text-align: center;
+  color: var(--cyan);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 12px rgba(32, 247, 255, 0.7);
+}
+
+.menu-chip {
+  width: 42px;
+  height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cyan);
+  color: #001015;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(32, 247, 255, 0.72);
+}
+
+.startup-toggle {
+  justify-self: end;
+  display: grid;
+  grid-template-columns: auto 46px;
+  gap: 9px;
+  align-items: center;
+  color: var(--cyan);
+  font-size: 12px;
+}
+
+.startup-toggle input {
+  position: absolute;
+  opacity: 0;
+}
+
+.startup-toggle i {
+  width: 46px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(32, 247, 255, 0.24);
+  border: 1px solid rgba(32, 247, 255, 0.45);
+  position: relative;
+}
+
+.startup-toggle i::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--cyan);
+  box-shadow: 0 0 14px var(--cyan);
+}
+
+.startup-toggle input:not(:checked) + i::after {
+  right: 23px;
+  background: var(--red);
+  box-shadow: 0 0 14px var(--red);
+}
+
+.jarvis-grid {
+  min-height: 520px;
+  padding: 8px 26px 18px;
+  display: grid;
+  grid-template-columns: 190px minmax(320px, 1fr) 190px;
+  gap: 20px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.action-column {
+  display: grid;
+  gap: 24px;
+}
+
+.action-column button,
+.voice-actions button,
+.composer button {
+  min-height: 38px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.56);
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 0 18px rgba(32, 247, 255, 0.28),
+    inset 0 0 18px rgba(32, 247, 255, 0.12);
+}
+
+.action-column.left button:nth-child(1),
+.action-column.left button:nth-child(3),
+.action-column.right button:nth-child(1) {
+  color: var(--red);
+  box-shadow:
+    0 0 18px rgba(255, 67, 83, 0.36),
+    inset 0 0 18px rgba(255, 67, 83, 0.14);
+}
+
+.action-column button:hover,
+.voice-actions button:hover,
+.composer button:hover {
+  transform: translateY(-1px);
+}
+
+.core-stage {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.robot-shell {
+  width: min(560px, 100%);
+  min-height: 390px;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  grid-template-rows: 1fr auto auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.robot-shell:active {
+  cursor: grabbing;
+}
+
+.robot-face {
+  width: min(430px, 78vw);
+  aspect-ratio: 735 / 1307;
+  max-height: 500px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(32, 247, 255, 0.24);
+  background: #02070f;
+  box-shadow:
+    0 0 34px rgba(32, 247, 255, 0.24),
+    0 0 70px rgba(255, 67, 83, 0.18);
+}
+
+.robot-face img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  filter: contrast(1.08) saturate(1.08);
+  user-select: none;
+  pointer-events: none;
+}
+
+.robot-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 28%, transparent 0 34%, rgba(32, 247, 255, 0.16) 35%, transparent 48%),
+    linear-gradient(180deg, rgba(32, 247, 255, 0.05), rgba(255, 67, 83, 0.1));
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.robot-face::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 26%;
+  height: 3px;
+  background: var(--cyan);
+  box-shadow: 0 0 22px 6px var(--cyan);
+  opacity: 0.76;
+  pointer-events: none;
+}
+
+.face-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 7px);
+  opacity: 0.18;
+}
+
+.reactor-core {
+  width: 126px;
+  height: 126px;
+  margin-top: -70px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border: 3px solid var(--cyan);
+  background:
+    radial-gradient(circle, rgba(32, 247, 255, 0.28), rgba(0, 0, 0, 0.88) 58%),
+    #02070f;
+  box-shadow:
+    0 0 0 12px rgba(32, 247, 255, 0.08),
+    0 0 32px rgba(32, 247, 255, 0.8),
+    inset 0 0 18px rgba(32, 247, 255, 0.6);
+}
+
+.robot-shell.listening .robot-face,
+.robot-shell.speaking .robot-face {
+  animation: pulse-face 0.9s infinite;
+}
+
+.robot-shell.thinking .reactor-core {
+  animation: spin-core 1.6s linear infinite;
+}
+
+.robot-status {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+  max-width: 460px;
+}
+
+.robot-status strong {
+  color: var(--text);
+  font-size: 17px;
+}
+
+.robot-status span {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.voice-panel {
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+}
+
+.voice-panel h3 {
+  margin: 0;
+  color: var(--red);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.voice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.voice-actions button {
+  min-width: 112px;
+  color: var(--red);
+}
+
+.voice-actions button.active,
+.voice-actions .mic-orb {
+  color: var(--cyan);
+}
+
+.voice-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.voice-note {
+  max-width: 500px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.mini-console {
+  min-height: 48px;
+  margin: 0 26px 18px;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid rgba(32, 247, 255, 0.22);
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+}
+
+.mini-console strong {
+  color: var(--text);
+}
+
+.mini-console p {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--red);
+  box-shadow: 0 0 10px var(--red);
+}
+
+.dot.active {
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.composer input {
+  min-width: 0;
+  height: 48px;
+  border: 1px solid rgba(32, 247, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.52);
+  color: var(--text);
+  outline: 0;
+  padding: 0 18px;
+}
+
+.composer input::placeholder {
+  color: rgba(231, 251, 255, 0.52);
+}
+
+.composer button {
+  min-width: 106px;
+}
+
+.error {
+  color: var(--red);
+  font-weight: 800;
+}
+
+.panel,
+.workspace,
+.metrics {
+  display: none;
+}
+
+@keyframes pulse-face {
+  0%,
+  100% {
+    box-shadow:
+      0 0 34px rgba(32, 247, 255, 0.24),
+      0 0 70px rgba(255, 67, 83, 0.18);
+  }
+  50% {
+    box-shadow:
+      0 0 46px rgba(32, 247, 255, 0.48),
+      0 0 96px rgba(255, 67, 83, 0.34);
+  }
+}
+
+@keyframes spin-core {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .main {
+    width: min(100vw - 20px, 640px);
+    padding-top: 10px;
+  }
+
+  .jarvis-topbar {
+    height: auto;
+    padding: 14px;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+  }
+
+  .jarvis-topbar h1 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .menu-chip {
+    grid-row: 2;
+  }
+
+  .startup-toggle {
+    grid-row: 2;
+  }
+
+  .jarvis-grid {
+    min-height: 0;
+    padding: 8px 16px 16px;
+    grid-template-columns: 1fr;
+  }
+
+  .action-column {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .action-column button {
+    min-width: 0;
+    font-size: 10px;
+    letter-spacing: 0;
+    padding: 0 8px;
+  }
+
+  .core-stage {
+    grid-row: 2;
+  }
+
+  .mini-console {
+    margin: 0 16px 16px;
+    grid-template-columns: auto auto;
+  }
+
+  .mini-console p {
+    grid-column: 1 / -1;
+  }
+}
